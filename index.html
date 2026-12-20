@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OZ Shopping Store — a modern demo mini e-commerce store.">
+  <meta name="theme-color" content="#171717">
+  <title>OZ Shopping Store | Everyday, Elevated</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">A little something for your everyday <span>✦</span> Free shipping on orders over ₹1,999</div>
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="OZ Shopping Store home">OZ<span>.</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">Our story</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button search-toggle" id="focus-search" aria-label="Focus product search">⌕</button>
+      <button class="cart-trigger" id="open-cart" aria-label="Open shopping cart">
+        <span class="bag-icon" aria-hidden="true">♧</span><span class="cart-trigger-label">Cart</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow light">THE OZ EDIT · NEW SEASON</p>
+        <h1>Good things.<br><em>Better living.</em></h1>
+        <p>Thoughtful picks for your everyday — from the little essentials to the things you’ll love for years.</p>
+        <a class="primary-button hero-button" href="#shop">Explore the collection <span>↗</span></a>
+        <div class="hero-footnote"><span class="tiny-star">✳</span> Curated for your everyday</div>
+      </div>
+      <div class="hero-art" aria-label="Curated lifestyle products">
+        <div class="hero-image hero-image-large"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85" alt="Minimal wristwatch"></div>
+        <div class="hero-image hero-image-small"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85" alt="Red sneaker"></div>
+        <div class="hero-sticker">THE<br>GOOD<br>STUFF <span>✳</span></div>
+      </div>
+      <div class="hero-index">01 / 03</div>
+    </section>
+
+    <section class="benefits" aria-label="Store benefits">
+      <div><span>✳</span><p><strong>Curated finds</strong><small>Picked with purpose</small></p></div>
+      <div><span>↗</span><p><strong>Easy checkout</strong><small>Simple demo shopping</small></p></div>
+      <div><span>♡</span><p><strong>Everyday value</strong><small>Good things, fair prices</small></p></div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-top">
+        <div><p class="eyebrow">A FEW OF OUR FAVOURITES</p><h2>Find your <em>good thing.</em></h2></div>
+        <p class="section-description">A considered collection of everyday essentials, made for living well.</p>
+      </div>
+      <div class="shop-toolbar">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search products..." aria-label="Search products"></label>
+        <div class="filter-wrap">
+          <label class="visually-hidden" for="category-filter">Filter by category</label>
+          <select id="category-filter"><option value="All">All categories</option></select>
+          <span aria-hidden="true">⌄</span>
+        </div>
+        <p class="result-count" id="result-count">12 products</p>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state" hidden>No products found. Try a different search or category.</p>
+    </section>
+
+    <section class="story-section" id="about">
+      <div class="story-mark">OZ<span>.</span></div>
+      <div><p class="eyebrow light">A SMALL NOTE FROM US</p><h2>Less scrolling.<br><em>More loving what you find.</em></h2></div>
+      <p>OZ Shopping Store is a mini e-commerce portfolio project built around a simple idea: shopping should feel clear, calm and enjoyable. Explore the collection and try the demo cart.</p>
+    </section>
+  </main>
+
+  <footer><a class="logo footer-logo" href="#">OZ<span>.</span></a><p>Made for everyday living. <span>© 2026 OZ Shopping Store</span></p><a href="#home">Back to top ↑</a></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your cart <span id="drawer-item-count">(0)</span></h2></div><button class="close-button" id="close-cart" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-empty" id="cart-empty"><span>♡</span><h3>Your cart is taking a nap.</h3><p>Find something lovely and add it here.</p><button class="text-button" id="continue-shopping">Continue shopping →</button></div>
+    <div class="drawer-bottom" id="drawer-bottom">
+      <div class="subtotal-row"><span>Subtotal</span><strong id="cart-subtotal">₹0</strong></div>
+      <p class="shipping-note">Shipping and taxes calculated at checkout.</p>
+      <button class="checkout-button" id="checkout-button">Continue to checkout <span>→</span></button>
+      <p class="demo-note">Demo store · No payment will be collected</p>
+    </div>
+  </aside>
+
+  <div class="modal-wrap" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-hidden="true">
+    <div class="checkout-modal">
+      <button class="close-button modal-close" id="close-modal" aria-label="Close checkout">×</button>
+      <p class="eyebrow">ALMOST YOURS</p><h2 id="checkout-title">Your order <em>preview.</em></h2>
+      <p class="modal-intro">Take a final look at your demo order before confirming.</p>
+      <div class="order-lines" id="order-lines"></div>
+      <div class="modal-total"><span>Total amount</span><strong id="order-total">₹0</strong></div>
+      <button class="checkout-button confirm-button" id="confirm-order">Confirm demo order <span>→</span></button>
+      <p class="demo-note">This is a portfolio demo. No real order or payment is placed.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
